@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Evenement{% endblock %}
+
+{% block body %}
+    <h1>Evenement</h1>
+
+    {# Affichage de l'image si elle existe #}
+    {% if evenement.image %}
+        <img src="{{ asset('uploads/' ~ evenement.image) }}" alt="{{ evenement.titre }}" style="max-width:300px;">
+    {% endif %}
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ evenement.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ evenement.titre }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ evenement.date ? evenement.date|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ evenement.lieu }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ evenement.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_evenement_index') }}">back to list</a>
+    <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}">edit</a>
+    {{ include('evenement/_delete_form.html.twig') }}
+
+    <h2>Participants inscrits</h2>
+    <ul>
+        {% for participant in evenement.participants %}
+            <li>{{ participant.prenom }} {{ participant.nom }} ({{ participant.email }})</li>
+        {% else %}
+            <li>Aucun participant inscrit pour cet événement.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

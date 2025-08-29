@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Hello {{ controller_name }}! ✅</h1>
+
+    This friendly message is coming from:
+    <ul>
+        <li>Your controller at <code>E:/wamp64/www/.symfony5/gestion_evenements/src/Controller/HomeController.php</code></li>
+        <li>Your template at <code>E:/wamp64/www/.symfony5/gestion_evenements/templates/home/index.html.twig</code></li>
+    </ul>
+</div>
+{% endblock %}
+
+<h1>Événements à venir</h1>
+<ul>
+    {% for evt in evenements %}
+        <li>
+            <a href="{{ path('app_evenement_show', {id: evt.id}) }}">
+                {{ evt.titre }}
+            </a> - le {{ evt.date|date('d/m/Y H:i') }} à {{ evt.lieu }}
+        </li>
+    {% else %}
+        <li>Aucun événement à venir.</li>
+    {% endfor %}
+</ul>
